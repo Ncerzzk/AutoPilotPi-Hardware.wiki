@@ -7,9 +7,12 @@
 - 进入linux后，执行`echo peripheral > /sys/devices/platform/soc/1c19000.usb/musb-hdrc.1.auto/mode ， 切换OTG为外设模式（默认是host模式）`
 
 - 通过win32imager 或者 dd 将image烧写到sdnand中
-- Image 下载地址：
+- Image下载地址：
     - 纯净 Image(仅包括linux): https://pan.baidu.com/s/1gBZYLi8RAsrEOR9An9XUpw 提取码: p88h
     - 带PX4的Image: https://pan.baidu.com/s/1KEFMRTnNrShanPzrjBlUlg   提取码：c3jh
+    - 自己编译内核，自己打包Image，参考
+        - 编译u-boot,内核 https://whycan.com/t_561.html
+        - 打包Image:https://blog.huangzzk.info/archives/361
 
 ### trouble shoot
 - 如果出现image烧写到一般失败，则可能会出现无法再用上述操作进入FEL模式了，此时可以通过uboot 的mmc 命令，将前8K空间清除，这样上电时检测不到bios，还是会进入FEL模式
